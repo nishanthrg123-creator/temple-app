@@ -1,18 +1,13 @@
-FROM php:8.2-apache
+FROM php:8.2-cli
 
 # Install mysqli
 RUN docker-php-ext-install mysqli
 
-# Enable rewrite
-RUN a2enmod rewrite
+# Set working directory
+WORKDIR /app
 
 # Copy project
-COPY app/ /var/www/html/
+COPY app/ .
 
-# Set correct permissions
-RUN chown -R www-data:www-data /var/www/html
-
-# IMPORTANT: Let Railway handle port
-ENV PORT 80
-
-CMD ["apache2-foreground"]
+# Railway provides PORT automatically
+CMD php -S 0.0.0.0:$PORT
